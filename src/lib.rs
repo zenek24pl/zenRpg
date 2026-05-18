@@ -4,6 +4,8 @@ use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 pub const QUEST_TARGET: u32 = 5;
+const STREAK_BONUS_MULTIPLIER: u32 = 2;
+const STREAK_BONUS_CAP: u32 = 20;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Player {
@@ -121,7 +123,7 @@ impl Player {
         }
 
         self.last_log_day = Some(day);
-        (self.streak_days * 2).min(20)
+        (self.streak_days * STREAK_BONUS_MULTIPLIER).min(STREAK_BONUS_CAP)
     }
 
     pub fn add_xp(&mut self, mut amount: u32) {

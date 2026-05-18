@@ -1,4 +1,4 @@
-# zenRpg
+# zenRPG
 
 A terminal-based RPG where healthy real-life habits grant XP, levels, streaks, and quest rewards.
 
