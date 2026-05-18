@@ -1,0 +1,12 @@
+[package]
+name = "zenrpg"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "zenrpg"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zenrpg"
+path = "src/main.rs"
