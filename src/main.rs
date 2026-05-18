@@ -1,7 +1,7 @@
 use std::io::{self, Write};
 use std::path::PathBuf;
 
-use zenrpg::{current_day, load_player, save_player, xp_for_next_level, HabitKind};
+use zenrpg::{current_day, load_player, save_player, xp_for_next_level, HabitKind, QUEST_TARGET};
 
 fn main() {
     let save_path = PathBuf::from(".zenrpg_save.txt");
@@ -120,8 +120,12 @@ fn print_stats(player: &zenrpg::Player) {
 
 fn print_quests(player: &zenrpg::Player) {
     println!("\n=== Active Quest ===");
-    println!("Complete {} healthy habit logs.", 5);
-    println!("Progress: {}/{}", 5 - player.quest_remaining(), 5);
+    println!("Complete {} healthy habit logs.", QUEST_TARGET);
+    println!(
+        "Progress: {}/{}",
+        QUEST_TARGET - player.quest_remaining(),
+        QUEST_TARGET
+    );
     println!("Reward: 100 XP");
     println!();
 }

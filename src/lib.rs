@@ -3,7 +3,7 @@ use std::io;
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-const QUEST_TARGET: u32 = 5;
+pub const QUEST_TARGET: u32 = 5;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Player {
@@ -87,6 +87,7 @@ pub struct LogOutcome {
 
 impl Player {
     pub fn log_habit(&mut self, day: u64, habit: HabitKind) -> LogOutcome {
+        let level_before = self.level;
         self.total_habits += 1;
         self.quest_progress += 1;
 
@@ -107,7 +108,7 @@ impl Player {
             base_xp,
             streak_bonus,
             quest_bonus,
-            leveled_up: self.xp == 0,
+            leveled_up: self.level > level_before,
         }
     }
 
@@ -138,7 +139,7 @@ impl Player {
     }
 
     pub fn quest_remaining(&self) -> u32 {
-        QUEST_TARGET - self.quest_progress
+        QUEST_TARGET.saturating_sub(self.quest_progress)
     }
 }
 
