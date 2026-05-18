@@ -63,7 +63,7 @@ impl HabitKind {
             HabitKind::Sleep => "Sleep",
             HabitKind::Walk => "Walk",
             HabitKind::Meditation => "Meditation",
-            HabitKind::Custom(_) => "Custom",
+            HabitKind::Custom(name) => name.as_str(),
         }
     }
 
@@ -223,7 +223,7 @@ fn sanitize_value(input: &str) -> String {
 
 fn unsanitize_value(input: &str) -> String {
     let mut output = String::new();
-    let mut chars = input.chars().peekable();
+    let mut chars = input.chars();
 
     while let Some(ch) = chars.next() {
         if ch == '\\' {
